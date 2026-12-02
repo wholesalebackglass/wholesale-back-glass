@@ -718,7 +718,7 @@
           <pre class="summary-text" id="summaryText"></pre>
           <div class="summary-actions">
             <button type="button" class="btn-primary" id="copyBtn">Copy order summary</button>
-            <a class="btn-ghost" id="emailBtn" href="#">Email this order</a>
+            <a class="btn-ghost" id="emailBtn" href="#" target="_blank" rel="noopener">Email this order</a>
             <span class="copied-note" id="copiedNote">Copied — ready to paste.</span>
           </div>
           <div class="summary-actions">
@@ -1245,7 +1245,7 @@
           (order.unpricedPieces > 0 ? " plus " + order.unpricedPieces + " unpriced (price confirmed on order)." : ".");
         document.getElementById("summaryText").textContent = summaryText;
         document.getElementById("emailBtn").href =
-          "mailto:wholesalebackglass@gmail.com?subject=" + encodeURIComponent("Back Glass Order — " + biz.value.trim()) +
+          "https://mail.google.com/mail/?view=cm&fs=1&to=wholesalebackglass@gmail.com&su=" + encodeURIComponent("Back Glass Order — " + biz.value.trim()) +
           "&body=" + encodeURIComponent(summaryText);
         document.getElementById("copiedNote").classList.remove("on");
 
