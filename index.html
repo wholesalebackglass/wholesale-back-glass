@@ -489,23 +489,34 @@
         .running-total .rt-breakdown { display: none; }
         .review-btn { flex: none; min-height: 44px; padding: 8px 13px; font-size: 14.5px; }
       }
-      /* Phone: tighten the header/card spacing and the order bar so the
-         business fields (incl. Email) sit clear of the fixed bottom bar */
+      /* Phone: roomier header/card spacing so nothing feels bunched;
+         the wrap's bottom padding keeps the last fields clear of the
+         fixed bottom bar while scrolling */
       @media (max-width: 640px) {
-        header.top { padding: 4px 0 8px; margin-bottom: 6px; }
+        header.top { padding: 12px 0 18px; margin-bottom: 18px; }
         header.top h1 { font-size: 25px; }
-        .shop-line { margin-bottom: 6px; }
-        .site-logo { flex: 0 0 150px; max-width: 150px; margin-bottom: 0; border-radius: 12px; }
-        header.top--form { display: flex; flex-wrap: wrap; align-items: center; column-gap: 12px; padding-bottom: 6px; margin-bottom: 4px; }
+        .shop-line { margin-bottom: 8px; }
+        .site-logo { flex: 0 0 124px; max-width: 124px; margin-bottom: 0; border-radius: 12px; }
+        header.top--form { display: flex; flex-wrap: wrap; align-items: center; column-gap: 14px; row-gap: 14px; padding-bottom: 16px; margin-bottom: 14px; }
         .top--form h1 { flex: 1 1 150px; font-size: 22px; }
         .top--form .sub, .top--form .steps { flex: 1 1 100%; }
-        header.top .sub { margin-top: 3px; font-size: 13.5px; line-height: 1.4; }
-        .steps { display: grid; grid-template-columns: 1fr 1fr; margin-top: 4px; gap: 6px 10px; font-size: 12.5px; }
-        .card { padding: 10px 12px; margin-bottom: 12px; }
-        .card .hint { margin-bottom: 8px; }
-        .grid { gap: 6px; }
-        label.field > span { margin-bottom: 2px; }
+        header.top .sub { margin-top: 0; font-size: 13.5px; line-height: 1.5; }
+        .steps { display: grid; grid-template-columns: 1fr 1fr; margin-top: 2px; gap: 12px 16px; font-size: 13px; line-height: 1.4; }
+        .card { padding: 18px 16px; margin-bottom: 18px; }
+        .card h2 { margin-bottom: 6px; }
+        .card .hint { margin-bottom: 12px; line-height: 1.5; }
+        .grid { gap: 16px; }
+        label.field > span { margin-bottom: 6px; }
         .field textarea { min-height: 60px; }
+        .ship-speed { margin-top: 20px; }
+        .quality-legend { gap: 12px; margin-bottom: 18px; }
+        .quality-legend .legend-item { padding: 14px; }
+        .toolbar { gap: 12px; margin-bottom: 18px; }
+        .model { margin-bottom: 14px; }
+        .model-head { padding: 16px; }
+        .color-head { padding: 16px 16px 10px; }
+        .quality-rows { gap: 10px; padding-bottom: 6px; }
+        .color-block { padding-bottom: 14px; }
         /* One less line in the bar's totals keeps the bar shorter on phones,
            so the last business field clears it without scrolling */
         #totalBreakdown { display: none; }
