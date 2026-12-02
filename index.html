@@ -152,6 +152,42 @@
       .field input:focus, .field textarea:focus { border-color: var(--accent); }
       .field input.invalid { border-color: var(--accent); background: var(--accent-soft); }
 
+      /* ---------- Shipping speed ---------- */
+      .ship-speed { margin-top: 16px; }
+      .ship-speed > span {
+        display: block;
+        font-size: 12.5px;
+        font-weight: 700;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+        color: var(--ink-soft);
+        margin-bottom: 7px;
+      }
+      .ship-speed > span .req { color: var(--accent); }
+      .ship-options { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+      @media (max-width: 560px) { .ship-options { grid-template-columns: 1fr; } }
+      .ship-option {
+        display: flex;
+        align-items: center;
+        gap: 11px;
+        min-height: 56px;
+        padding: 10px 14px;
+        background: var(--surface);
+        border: 1.5px solid var(--line);
+        border-radius: 9px;
+        cursor: pointer;
+      }
+      .ship-option input {
+        width: 19px; height: 19px;
+        margin: 0;
+        accent-color: var(--accent);
+        flex: none;
+      }
+      .ship-option .opt-body { line-height: 1.25; }
+      .ship-option .opt-body b { display: block; font-size: 15.5px; }
+      .ship-option .opt-body span { display: block; font-size: 12.5px; color: var(--ink-soft); }
+      .ship-option.checked, .ship-option:has(input:checked) { border-color: var(--accent); background: var(--accent-soft); }
+
       /* ---------- Catalog toolbar ---------- */
       .toolbar {
         display: flex;
@@ -437,13 +473,19 @@
       /* Phone: tighten the header/card spacing and the order bar so the
          business fields (incl. Email) sit clear of the fixed bottom bar */
       @media (max-width: 640px) {
-        header.top { padding: 10px 0 10px; margin-bottom: 10px; }
-        header.top .sub { margin-top: 6px; font-size: 14px; }
-        .steps { display: grid; grid-template-columns: 1fr 1fr; margin-top: 10px; gap: 6px 10px; font-size: 12.5px; }
-        .card { padding: 14px; margin-bottom: 14px; }
-        .card .hint { margin-bottom: 10px; }
+        header.top { padding: 6px 0 8px; margin-bottom: 8px; }
+        header.top h1 { font-size: 25px; }
+        .shop-line { margin-bottom: 6px; }
+        header.top .sub { margin-top: 5px; font-size: 13.5px; line-height: 1.4; }
+        .steps { display: grid; grid-template-columns: 1fr 1fr; margin-top: 8px; gap: 6px 10px; font-size: 12.5px; }
+        .card { padding: 12px; margin-bottom: 12px; }
+        .card .hint { margin-bottom: 8px; }
         .grid { gap: 8px; }
-        label.field > span { margin-bottom: 4px; }
+        label.field > span { margin-bottom: 3px; }
+        .field textarea { min-height: 60px; }
+        /* One less line in the bar's totals keeps the bar shorter on phones,
+           so the last business field clears it without scrolling */
+        #totalBreakdown { display: none; }
         .order-bar { padding-top: 8px; padding-bottom: calc(8px + env(safe-area-inset-bottom)); }
       }
       .review-btn {
@@ -545,8 +587,9 @@
           <p class="sub">Back glass for every iPhone with a replaceable glass back — from the iPhone 8 through the 18 Pro Max, plus the iPhone Duo — in every factory color, in <strong>Original Quality</strong> and <strong>Aftermarket Quality</strong>. Every color has both options below it — enter the quantity you need for each quality, leave the rest at zero.</p>
           <div class="steps">
             <span><b>1</b>Your business details</span>
-            <span><b>2</b>Pick model, color &amp; quality</span>
-            <span><b>3</b>Review, then copy or email your order</span>
+            <span><b>2</b>Shipping address &amp; speed</span>
+            <span><b>3</b>Pick model, color &amp; quality</span>
+            <span><b>4</b>Review, then copy or email your order</span>
           </div>
         </header>
 
@@ -573,9 +616,49 @@
               <input type="email" id="email" autocomplete="email" placeholder="you@yourshop.com" />
             </label>
             <label class="field full">
-              <span>Notes (shipping address, rush, anything else)</span>
+              <span>Notes (rush, anything else)</span>
               <textarea id="notes" placeholder="Optional"></textarea>
             </label>
+          </div>
+        </section>
+
+        <section class="card" aria-labelledby="shipH">
+          <h2 id="shipH">Shipping</h2>
+          <p class="hint">Where we should send the order, and how fast you need it.</p>
+          <div class="grid">
+            <label class="field full">
+              <span>Street address <span class="req">*</span></span>
+              <input type="text" id="shipStreet" autocomplete="street-address" placeholder="Street and number" />
+            </label>
+            <label class="field">
+              <span>City <span class="req">*</span></span>
+              <input type="text" id="shipCity" autocomplete="address-level2" placeholder="City" />
+            </label>
+            <label class="field">
+              <span>State <span class="req">*</span></span>
+              <input type="text" id="shipState" autocomplete="address-level1" placeholder="State" />
+            </label>
+            <label class="field">
+              <span>ZIP code <span class="req">*</span></span>
+              <input type="text" id="shipZip" autocomplete="postal-code" inputmode="numeric" placeholder="ZIP" />
+            </label>
+            <label class="field">
+              <span>Apt, suite, unit (optional)</span>
+              <input type="text" id="shipApt" autocomplete="address-line2" placeholder="e.g. Suite 4" />
+            </label>
+          </div>
+          <div class="ship-speed">
+            <span>Shipping speed <span class="req">*</span></span>
+            <div class="ship-options" role="radiogroup" aria-label="Shipping speed">
+              <label class="ship-option checked">
+                <input type="radio" name="shipSpeed" value="Standard" checked />
+                <span class="opt-body"><b>Standard</b><span>Regular delivery</span></span>
+              </label>
+              <label class="ship-option">
+                <input type="radio" name="shipSpeed" value="Express" />
+                <span class="opt-body"><b>Express</b><span>Faster delivery</span></span>
+              </label>
+            </div>
           </div>
         </section>
 
@@ -587,11 +670,11 @@
           <div class="quality-legend" aria-label="Quality options explained">
             <div class="legend-item">
               <span class="q-badge orig">Original</span>
-              <div><b>Original Quality</b><span>Original Quality back glass — choose this option under any color.</span></div>
+              <div><b>Original Quality</b><span>Our best quality with great color matching and stronger glass.</span></div>
             </div>
             <div class="legend-item">
               <span class="q-badge after">Aftermarket</span>
-              <div><b>Aftermarket Quality</b><span>Aftermarket Quality back glass — choose this option under any color.</span></div>
+              <div><b>Aftermarket Quality</b><span>May have a slight color difference and be prone to break easier upon replacement.</span></div>
             </div>
           </div>
 
@@ -987,6 +1070,20 @@
       buildCatalog();
       refreshTotals();
 
+      // ---- Shipping speed: keep the chosen option highlighted ----
+      var shipSpeedRadios = document.querySelectorAll('input[name="shipSpeed"]');
+      shipSpeedRadios.forEach(function (radio) {
+        radio.addEventListener("change", function () {
+          shipSpeedRadios.forEach(function (r) {
+            r.closest(".ship-option").classList.toggle("checked", r.checked);
+          });
+        });
+      });
+      function shippingSpeed() {
+        var sel = document.querySelector('input[name="shipSpeed"]:checked');
+        return sel ? sel.value : "Standard";
+      }
+
       // ---- Expand / collapse all ----
       var expandBtn = document.getElementById("expandBtn");
       expandBtn.addEventListener("click", function () {
@@ -1061,6 +1158,23 @@
           window.scrollTo({ top: 0, behavior: "smooth" });
           return;
         }
+        var shipFields = [
+          { id: "shipStreet", label: "street address" },
+          { id: "shipCity", label: "city" },
+          { id: "shipState", label: "state" },
+          { id: "shipZip", label: "ZIP code" }
+        ];
+        var missingShip = null;
+        shipFields.forEach(function (f) {
+          var el = document.getElementById(f.id);
+          el.classList.remove("invalid");
+          if (!el.value.trim() && !missingShip) missingShip = { el: el, label: f.label };
+        });
+        if (missingShip) {
+          missingShip.el.classList.add("invalid");
+          showError("Please add the shipping " + missingShip.label + " — we need the full address to know where to ship your order.", missingShip.el);
+          return;
+        }
         if (order.lines.length === 0) {
           showError("Nothing is on the order yet — set a quantity above zero for at least one model, color and quality (Original or Aftermarket).");
           return;
@@ -1070,6 +1184,12 @@
         var phone = document.getElementById("phone").value.trim();
         var email = document.getElementById("email").value.trim();
         var notes = document.getElementById("notes").value.trim();
+        var shipStreet = document.getElementById("shipStreet").value.trim();
+        var shipApt = document.getElementById("shipApt").value.trim();
+        var shipCity = document.getElementById("shipCity").value.trim();
+        var shipState = document.getElementById("shipState").value.trim();
+        var shipZip = document.getElementById("shipZip").value.trim();
+        var speed = shippingSpeed();
 
         var out = [];
         out.push("IPHONE BACK GLASS ORDER");
@@ -1077,6 +1197,11 @@
         if (contact) out.push("Contact: " + contact);
         if (phone) out.push("Phone: " + phone);
         if (email) out.push("Email: " + email);
+        out.push("");
+        out.push("SHIP TO:");
+        out.push("  " + shipStreet + (shipApt ? ", " + shipApt : ""));
+        out.push("  " + shipCity + ", " + shipState + " " + shipZip);
+        out.push("Shipping: " + speed);
         out.push("");
         var lastModel = null;
         order.lines.forEach(function (l) {
@@ -1103,6 +1228,7 @@
           order.pieces + (order.pieces === 1 ? " piece" : " pieces") + " across " + order.lines.length +
           (order.lines.length === 1 ? " item line" : " item lines") +
           (ledeParts.length ? " — " + ledeParts.join(" · ") : "") +
+          " · Shipping: " + speed +
           " · Order total: " + formatMoney(order.totalCents) +
           (order.unpricedPieces > 0 ? " plus " + order.unpricedPieces + " unpriced (price confirmed on order)." : ".");
         document.getElementById("summaryText").textContent = summaryText;
@@ -1126,8 +1252,12 @@
 
       document.getElementById("newBtn").addEventListener("click", function () {
         inputs.forEach(function (r) { r.input.value = "0"; refreshRow(r); });
-        ["bizName", "contactName", "phone", "email", "notes"].forEach(function (id) {
+        ["bizName", "contactName", "phone", "email", "notes", "shipStreet", "shipApt", "shipCity", "shipState", "shipZip"].forEach(function (id) {
           document.getElementById(id).value = "";
+        });
+        shipSpeedRadios.forEach(function (r) {
+          r.checked = r.value === "Standard";
+          r.closest(".ship-option").classList.toggle("checked", r.checked);
         });
         refreshTotals();
         summaryView.classList.remove("on");
