@@ -1,0 +1,1158 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>Wholesale Back Glass — iPhone Back Glass Order Form</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        --bg: #f2f2f0;
+        --surface: #ffffff;
+        --surface-2: #ececea;
+        --ink: #17181c;
+        --ink-soft: #4c4f57;
+        --ink-faint: #83868f;
+        --line: #d9d9d4;
+        --accent: #c8102e;
+        --accent-ink: #ffffff;
+        --accent-soft: #fbe9ec;
+        --ok: #1c7a3d;
+        --bar-bg: #17181c;
+        --bar-ink: #f5f5f3;
+        --shadow: 0 10px 30px rgba(20, 20, 25, 0.14);
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #101114;
+          --surface: #1a1b1f;
+          --surface-2: #232429;
+          --ink: #f2f2ef;
+          --ink-soft: #b9bbc2;
+          --ink-faint: #7e8089;
+          --line: #33343a;
+          --accent: #ff4457;
+          --accent-ink: #ffffff;
+          --accent-soft: #3a1d22;
+          --ok: #4cc36e;
+          --bar-bg: #f2f2ef;
+          --bar-ink: #17181c;
+          --shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+        }
+      }
+      html { box-sizing: border-box; scroll-padding-bottom: 170px; scroll-padding-top: 16px; }
+      input, textarea, button, .model { scroll-margin-bottom: 170px; }
+      *, *::before, *::after { box-sizing: inherit; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: "Archivo", system-ui, -apple-system, "Segoe UI", sans-serif;
+        font-size: 16px;
+        line-height: 1.45;
+        -webkit-font-smoothing: antialiased;
+      }
+      h1, h2, h3, p { margin: 0; }
+      button, input, textarea { font: inherit; color: inherit; }
+      button { cursor: pointer; }
+
+      .wrap { max-width: 880px; margin: 0 auto; padding: 0 16px 120px; }
+
+      /* ---------- Header ---------- */
+      header.top {
+        border-bottom: 3px solid var(--ink);
+        padding: 28px 0 20px;
+        margin-bottom: 22px;
+      }
+      .shop-line {
+        font-family: "IBM Plex Mono", ui-monospace, monospace;
+        font-size: 12px;
+        font-weight: 600;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--accent);
+        margin-bottom: 8px;
+      }
+      header.top h1 {
+        font-size: clamp(28px, 6vw, 42px);
+        font-weight: 800;
+        letter-spacing: -0.02em;
+        line-height: 1.05;
+      }
+      header.top .sub {
+        margin-top: 10px;
+        color: var(--ink-soft);
+        max-width: 56ch;
+        font-size: 15px;
+      }
+      .steps {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px 20px;
+        margin-top: 16px;
+        font-size: 13.5px;
+        font-weight: 600;
+        color: var(--ink-soft);
+      }
+      .steps span b {
+        display: inline-grid;
+        place-items: center;
+        width: 20px; height: 20px;
+        border-radius: 50%;
+        background: var(--ink);
+        color: var(--bg);
+        font-size: 12px;
+        margin-right: 6px;
+        vertical-align: -4px;
+      }
+
+      /* ---------- Cards & fields ---------- */
+      .card {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        padding: 18px;
+        margin-bottom: 20px;
+      }
+      .card h2 {
+        font-size: 17px;
+        font-weight: 700;
+        letter-spacing: -0.01em;
+        margin-bottom: 4px;
+      }
+      .card .hint { font-size: 13.5px; color: var(--ink-soft); margin-bottom: 14px; }
+      .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+      .grid .full { grid-column: 1 / -1; }
+      @media (max-width: 560px) { .grid { grid-template-columns: 1fr; } }
+      label.field { display: block; }
+      label.field > span {
+        display: block;
+        font-size: 12.5px;
+        font-weight: 700;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+        color: var(--ink-soft);
+        margin-bottom: 5px;
+      }
+      label.field > span .req { color: var(--accent); }
+      .field input, .field textarea {
+        width: 100%;
+        min-height: 44px;
+        padding: 10px 12px;
+        background: var(--surface);
+        border: 1.5px solid var(--line);
+        border-radius: 8px;
+        outline: none;
+      }
+      .field textarea { min-height: 76px; resize: vertical; }
+      .field input:focus, .field textarea:focus { border-color: var(--accent); }
+      .field input.invalid { border-color: var(--accent); background: var(--accent-soft); }
+
+      /* ---------- Catalog toolbar ---------- */
+      .toolbar {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        align-items: center;
+        margin-bottom: 14px;
+      }
+      .search-box { flex: 1 1 240px; position: relative; }
+      .search-box input {
+        width: 100%;
+        min-height: 44px;
+        padding: 10px 12px 10px 38px;
+        background: var(--surface);
+        border: 1.5px solid var(--line);
+        border-radius: 8px;
+        outline: none;
+      }
+      .search-box input:focus { border-color: var(--accent); }
+      .search-box svg {
+        position: absolute; left: 12px; top: 50%;
+        transform: translateY(-50%);
+        width: 17px; height: 17px;
+        stroke: var(--ink-faint); fill: none; stroke-width: 2;
+        pointer-events: none;
+      }
+      .tool-btn {
+        min-height: 44px;
+        padding: 8px 14px;
+        background: var(--surface);
+        border: 1.5px solid var(--line);
+        border-radius: 8px;
+        font-weight: 600;
+        font-size: 14px;
+      }
+      .tool-btn:active { background: var(--surface-2); }
+      .no-results {
+        display: none;
+        padding: 26px 16px;
+        text-align: center;
+        color: var(--ink-soft);
+        background: var(--surface);
+        border: 1px dashed var(--line);
+        border-radius: 10px;
+      }
+
+      /* ---------- Model sections ---------- */
+      .model {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        margin-bottom: 10px;
+        overflow: hidden;
+      }
+      .model-head {
+        width: 100%;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 13px 16px;
+        background: none;
+        border: none;
+        text-align: left;
+        min-height: 52px;
+      }
+      .model-head .name { font-weight: 700; font-size: 16.5px; letter-spacing: -0.01em; }
+      .model-head .count {
+        display: none;
+        font-family: "IBM Plex Mono", ui-monospace, monospace;
+        font-size: 12px;
+        font-weight: 600;
+        background: var(--accent);
+        color: var(--accent-ink);
+        border-radius: 999px;
+        padding: 2px 9px;
+      }
+      .model-head .count.on { display: inline-block; }
+      .model-head .chev {
+        margin-left: auto;
+        width: 18px; height: 18px;
+        stroke: var(--ink-faint); fill: none; stroke-width: 2.4;
+        transition: transform 0.18s ease;
+        flex: none;
+      }
+      .model.open .model-head .chev { transform: rotate(180deg); }
+      .model-body { display: none; border-top: 1px solid var(--line); }
+      .model.open .model-body { display: block; }
+
+      /* Quality legend */
+      .quality-legend {
+        display: flex; flex-wrap: wrap; gap: 10px;
+        margin-bottom: 14px;
+      }
+      .quality-legend .legend-item {
+        flex: 1 1 220px;
+        display: flex; gap: 10px; align-items: flex-start;
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        padding: 12px 14px;
+      }
+      .q-badge {
+        flex: none;
+        font-size: 11px; font-weight: 800; letter-spacing: 0.07em; text-transform: uppercase;
+        padding: 4px 8px; border-radius: 999px; line-height: 1;
+        margin-top: 1px;
+      }
+      .q-badge.orig { background: var(--ink); color: var(--bg); }
+      .q-badge.after { background: var(--surface-2); color: var(--ink); border: 1.5px solid var(--line); }
+      .legend-item b { display: block; font-size: 14.5px; line-height: 1.2; }
+      .legend-item span { display: block; font-size: 13px; color: var(--ink-soft); line-height: 1.35; margin-top: 2px; }
+
+      .color-block { padding-bottom: 10px; }
+      .color-block + .color-block { border-top: 1px solid var(--line); }
+      .color-block.has-qty { background: var(--accent-soft); }
+      .color-head {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 12px 16px 8px;
+      }
+      .swatch {
+        width: 26px; height: 26px;
+        border-radius: 50%;
+        border: 1px solid rgba(120, 120, 120, 0.45);
+        flex: none;
+      }
+      .color-name { font-weight: 700; font-size: 15.5px; }
+      .color-total {
+        display: none;
+        margin-left: auto;
+        font-family: "IBM Plex Mono", ui-monospace, monospace;
+        font-size: 12px; font-weight: 700;
+        background: var(--ink); color: var(--bg);
+        border-radius: 999px; padding: 3px 9px;
+      }
+      .color-total.on { display: inline-block; }
+      .quality-rows {
+        display: grid;
+        gap: 8px;
+        padding: 0 16px 2px 54px;
+      }
+      @media (max-width: 560px) {
+        .quality-rows { padding-left: 16px; }
+      }
+      .quality-row {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 8px 10px;
+        min-height: 52px;
+        background: var(--surface);
+        border: 1.5px solid var(--line);
+        border-radius: 9px;
+        padding: 6px 6px 6px 12px;
+      }
+      .quality-info { flex: 1 1 150px; min-width: 0; }
+      .quality-row .stepper { margin-left: auto; }
+      .quality-row.has-qty { border-color: var(--accent); box-shadow: inset 3px 0 0 var(--accent); }
+      .quality-info { min-width: 0; }
+      .quality-name {
+        display: flex; align-items: center; gap: 8px;
+        font-weight: 700; font-size: 14.5px; line-height: 1.15;
+      }
+      .quality-desc { font-size: 12.5px; color: var(--ink-soft); line-height: 1.3; margin-top: 1px; }
+      .quality-price {
+        font-family: "IBM Plex Mono", ui-monospace, monospace;
+        font-size: 13.5px; font-weight: 700; color: var(--ink);
+        margin-top: 3px; line-height: 1.3;
+      }
+      .quality-price .each { font-family: "Archivo", sans-serif; font-size: 12px; font-weight: 600; color: var(--ink-soft); }
+      .quality-price .line-total { color: var(--accent); }
+      .quality-price.unpriced { font-family: "Archivo", sans-serif; font-size: 12.5px; font-weight: 600; color: var(--ink-soft); }
+      .price-note { font-size: 13px; color: var(--ink-soft); margin: -6px 0 14px; }
+      .price-note b { color: var(--ink); }
+      /* keep old class for search compat */
+      .color-row { display: none; }
+
+      .stepper {
+        margin-left: auto;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        flex: none;
+      }
+      .stepper button {
+        width: 40px; height: 40px;
+        border-radius: 8px;
+        border: 1.5px solid var(--line);
+        background: var(--surface);
+        font-size: 20px;
+        font-weight: 700;
+        line-height: 1;
+        display: grid;
+        place-items: center;
+      }
+      .stepper button:active { background: var(--surface-2); }
+      .stepper input {
+        width: 56px;
+        height: 40px;
+        text-align: center;
+        font-family: "IBM Plex Mono", ui-monospace, monospace;
+        font-size: 16px;
+        font-weight: 600;
+        border: 1.5px solid var(--line);
+        border-radius: 8px;
+        background: var(--surface);
+        outline: none;
+        -moz-appearance: textfield;
+        appearance: textfield;
+      }
+      .stepper input::-webkit-outer-spin-button,
+      .stepper input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+      .stepper input:focus { border-color: var(--accent); }
+
+      /* ---------- Sticky order bar ---------- */
+      .order-bar {
+        position: fixed;
+        left: 0; right: 0; bottom: 0;
+        background: var(--bar-bg);
+        color: var(--bar-ink);
+        padding: 12px 16px calc(12px + env(safe-area-inset-bottom));
+        z-index: 20;
+      }
+      .order-bar .inner {
+        max-width: 880px;
+        margin: 0 auto;
+        display: flex;
+        align-items: center;
+        gap: 14px;
+      }
+      .order-bar .totals { font-size: 14.5px; line-height: 1.3; min-width: 0; }
+      .order-bar .totals b { font-size: 17px; }
+      .order-bar .totals .lines { opacity: 0.75; font-size: 13px; display: block; }
+      /* Running total — sits right next to the piece count, updates live */
+      .running-total {
+        flex: none;
+        display: flex;
+        flex-direction: column;
+        align-items: flex-end;
+        text-align: right;
+        gap: 1px;
+        padding: 7px 13px 8px;
+        border: 1.5px solid rgba(140, 140, 140, 0.55);
+        border-radius: 10px;
+        line-height: 1.15;
+        min-width: 148px;
+      }
+      .running-total .rt-label {
+        font-family: "IBM Plex Mono", ui-monospace, monospace;
+        font-size: 10.5px;
+        font-weight: 700;
+        letter-spacing: 0.13em;
+        text-transform: uppercase;
+        opacity: 0.75;
+      }
+      .running-total .rt-value {
+        font-family: "IBM Plex Mono", ui-monospace, monospace;
+        font-size: 23px;
+        font-weight: 700;
+        letter-spacing: -0.02em;
+        line-height: 1.05;
+      }
+      .running-total .rt-value small { font-size: 12.5px; font-weight: 600; opacity: 0.8; letter-spacing: 0; }
+      .running-total .rt-breakdown { font-size: 12px; opacity: 0.82; white-space: nowrap; }
+      .running-total .rt-note { font-size: 11.5px; font-weight: 700; opacity: 0.92; white-space: nowrap; display: none; }
+      .running-total .rt-note.on { display: block; }
+      .running-total.has-items { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+      .running-total.has-items .rt-label, .running-total.has-items .rt-breakdown { opacity: 0.92; }
+      @media (max-width: 640px) {
+        .wrap { padding-bottom: 132px; }
+        .order-bar { padding: 10px 12px calc(10px + env(safe-area-inset-bottom)); }
+        .order-bar .inner { flex-wrap: nowrap; gap: 8px; }
+        .order-bar .totals { flex: 1 1 auto; }
+        .order-bar .totals b { font-size: 15px; }
+        .order-bar .totals .lines { font-size: 11.5px; line-height: 1.25; }
+        .running-total { min-width: 0; padding: 5px 9px 6px; }
+        .running-total .rt-label { font-size: 9.5px; }
+        .running-total .rt-value { font-size: 18px; }
+        .running-total .rt-breakdown { display: none; }
+        .review-btn { flex: none; min-height: 44px; padding: 8px 13px; font-size: 14.5px; }
+      }
+      /* Phone: tighten the header/card spacing and the order bar so the
+         business fields (incl. Email) sit clear of the fixed bottom bar */
+      @media (max-width: 640px) {
+        header.top { padding: 10px 0 10px; margin-bottom: 10px; }
+        header.top .sub { margin-top: 6px; font-size: 14px; }
+        .steps { display: grid; grid-template-columns: 1fr 1fr; margin-top: 10px; gap: 6px 10px; font-size: 12.5px; }
+        .card { padding: 14px; margin-bottom: 14px; }
+        .card .hint { margin-bottom: 10px; }
+        .grid { gap: 8px; }
+        label.field > span { margin-bottom: 4px; }
+        .order-bar { padding-top: 8px; padding-bottom: calc(8px + env(safe-area-inset-bottom)); }
+      }
+      .review-btn {
+        margin-left: auto;
+        min-height: 48px;
+        padding: 10px 22px;
+        background: var(--accent);
+        color: var(--accent-ink);
+        border: none;
+        border-radius: 9px;
+        font-weight: 700;
+        font-size: 16px;
+        white-space: nowrap;
+      }
+      .review-btn:active { filter: brightness(0.9); }
+
+      .error-msg {
+        display: none;
+        background: var(--accent-soft);
+        border: 1.5px solid var(--accent);
+        color: var(--ink);
+        border-radius: 8px;
+        padding: 11px 14px;
+        font-size: 14.5px;
+        font-weight: 600;
+        margin-bottom: 14px;
+      }
+      .error-msg.on { display: block; }
+
+      /* ---------- Summary view ---------- */
+      #summaryView { display: none; }
+      #summaryView.on { display: block; }
+      .summary-card {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        padding: 20px;
+        margin-bottom: 16px;
+      }
+      .summary-card h2 { font-size: 22px; font-weight: 800; letter-spacing: -0.01em; margin-bottom: 6px; }
+      .summary-card .lede { color: var(--ink-soft); font-size: 14.5px; margin-bottom: 16px; }
+      pre.summary-text {
+        margin: 0;
+        background: var(--surface-2);
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        padding: 16px;
+        font-family: "IBM Plex Mono", ui-monospace, monospace;
+        font-size: 13.5px;
+        line-height: 1.6;
+        white-space: pre-wrap;
+        word-break: break-word;
+        max-height: 480px;
+        overflow: auto;
+      }
+      .summary-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+      .btn-primary {
+        min-height: 48px;
+        padding: 10px 20px;
+        background: var(--accent);
+        color: var(--accent-ink);
+        border: none;
+        border-radius: 9px;
+        font-weight: 700;
+        font-size: 15.5px;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+      }
+      .btn-ghost {
+        min-height: 48px;
+        padding: 10px 18px;
+        background: var(--surface);
+        color: var(--ink);
+        border: 1.5px solid var(--line);
+        border-radius: 9px;
+        font-weight: 600;
+        font-size: 15.5px;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+      }
+      .copied-note { font-size: 14px; font-weight: 600; color: var(--ok); align-self: center; display: none; }
+      .copied-note.on { display: inline; }
+
+      @media (prefers-reduced-motion: reduce) {
+        .model-head .chev { transition: none; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+
+      <!-- ================= FORM VIEW ================= -->
+      <div id="formView">
+        <header class="top">
+          <p class="shop-line">Wholesale Back Glass</p>
+          <h1>iPhone Back Glass Order Form</h1>
+          <p class="sub">Back glass for every iPhone with a replaceable glass back — from the iPhone 8 through the 18 Pro Max, plus the iPhone Duo — in every factory color, in <strong>Original Quality</strong> and <strong>Aftermarket Quality</strong>. Every color has both options below it — enter the quantity you need for each quality, leave the rest at zero.</p>
+          <div class="steps">
+            <span><b>1</b>Your business details</span>
+            <span><b>2</b>Pick model, color &amp; quality</span>
+            <span><b>3</b>Review, then copy or email your order</span>
+          </div>
+        </header>
+
+        <div class="error-msg" id="errorMsg" role="alert"></div>
+
+        <section class="card" aria-labelledby="bizH">
+          <h2 id="bizH">Your business</h2>
+          <p class="hint">So we know who the order is for and how to reach you about it.</p>
+          <div class="grid">
+            <label class="field">
+              <span>Business name <span class="req">*</span></span>
+              <input type="text" id="bizName" autocomplete="organization" placeholder="e.g. Gulf Coast Phone Repair" />
+            </label>
+            <label class="field">
+              <span>Contact name</span>
+              <input type="text" id="contactName" autocomplete="name" placeholder="Your name" />
+            </label>
+            <label class="field">
+              <span>Phone</span>
+              <input type="tel" id="phone" autocomplete="tel" placeholder="(555) 555-5555" />
+            </label>
+            <label class="field">
+              <span>Email</span>
+              <input type="email" id="email" autocomplete="email" placeholder="you@yourshop.com" />
+            </label>
+            <label class="field full">
+              <span>Notes (shipping address, rush, anything else)</span>
+              <textarea id="notes" placeholder="Optional"></textarea>
+            </label>
+          </div>
+        </section>
+
+        <section aria-labelledby="catH">
+          <h2 id="catH" style="font-size:19px;font-weight:800;letter-spacing:-0.01em;margin-bottom:4px;">Back glass — models, colors &amp; quality</h2>
+          <p style="color:var(--ink-soft);font-size:14px;margin-bottom:14px;">Tap a model to open its colors. <strong>Every color comes in two qualities</strong> — set a quantity for Original, Aftermarket, or both.</p>
+          <p class="price-note">The price under each quality is the price from the <b>Wholesale Back Glass price book</b> (set in the admin portal). Where it says <b>“Price confirmed on order”</b>, no price has been set for that combo yet — we&rsquo;ll confirm it when we confirm your order. The running total at the bottom adds up the priced items live as you change quantities.</p>
+
+          <div class="quality-legend" aria-label="Quality options explained">
+            <div class="legend-item">
+              <span class="q-badge orig">Original</span>
+              <div><b>Original Quality</b><span>Original Quality back glass — choose this option under any color.</span></div>
+            </div>
+            <div class="legend-item">
+              <span class="q-badge after">Aftermarket</span>
+              <div><b>Aftermarket Quality</b><span>Aftermarket Quality back glass — choose this option under any color.</span></div>
+            </div>
+          </div>
+
+          <div class="toolbar">
+            <div class="search-box">
+              <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+              <input type="search" id="search" placeholder="Search — try “15 Pro”, “Sierra Blue” or “Original”" aria-label="Search models, colors and quality" />
+            </div>
+            <button type="button" class="tool-btn" id="expandBtn">Expand all</button>
+            <button type="button" class="tool-btn" id="clearBtn">Clear quantities</button>
+          </div>
+
+          <div class="no-results" id="noResults">No models or colors match that search.</div>
+          <div id="catalog"></div>
+        </section>
+      </div>
+
+      <!-- ================= SUMMARY VIEW ================= -->
+      <div id="summaryView">
+        <header class="top">
+          <p class="shop-line">Wholesale Back Glass</p>
+          <h1>Your order summary</h1>
+          <p class="sub">Copy the summary or email it to us at wholesalebackglass@gmail.com to place your order. We&rsquo;ll confirm pricing and availability when we get it.</p>
+        </header>
+
+        <div class="summary-card">
+          <h2 id="summaryTitle">Order</h2>
+          <p class="lede" id="summaryLede"></p>
+          <pre class="summary-text" id="summaryText"></pre>
+          <div class="summary-actions">
+            <button type="button" class="btn-primary" id="copyBtn">Copy order summary</button>
+            <a class="btn-ghost" id="emailBtn" href="#">Email this order</a>
+            <span class="copied-note" id="copiedNote">Copied — ready to paste.</span>
+          </div>
+          <div class="summary-actions">
+            <button type="button" class="btn-ghost" id="editBtn">Back to the form</button>
+            <button type="button" class="btn-ghost" id="newBtn">Start a new order</button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Sticky order bar (form view only) -->
+    <div class="order-bar" id="orderBar">
+      <div class="inner">
+        <div class="totals">
+          <b id="totalPieces">0 pieces</b>
+          <span class="lines" id="totalLines">Nothing selected yet</span>
+          <span class="lines" id="totalBreakdown"></span>
+        </div>
+        <div class="running-total" id="runningTotalBox" aria-live="polite" aria-label="Running total price">
+          <span class="rt-label">Running total</span>
+          <span class="rt-value" id="runningTotal">$0.00</span>
+          <span class="rt-breakdown" id="runningTotalBreakdown">$0.00 Original · $0.00 Aftermarket</span>
+          <span class="rt-note" id="runningTotalNote"></span>
+        </div>
+        <button type="button" class="review-btn" id="reviewBtn">Review order</button>
+      </div>
+    </div>
+
+    <script>
+      // ---- Catalog: every iPhone with a glass back, factory colors ----
+      var CATALOG = [
+        { model: "iPhone 18 Pro Max", colors: ["Black", "Silver", "Glacier", "Burgundy"] },
+        { model: "iPhone 18 Pro", colors: ["Black", "Silver", "Glacier", "Burgundy"] },
+        { model: "iPhone Duo", colors: ["Star White", "Night Sky"] },
+        { model: "iPhone 17 Pro Max", colors: ["Cosmic Orange", "Deep Blue", "Silver"] },
+        { model: "iPhone 17 Pro", colors: ["Cosmic Orange", "Deep Blue", "Silver"] },
+        { model: "iPhone Air", colors: ["Space Black", "Cloud White", "Light Gold", "Sky Blue"] },
+        { model: "iPhone 17", colors: ["Black", "White", "Lavender", "Sage", "Mist Blue"] },
+        { model: "iPhone 17e", colors: ["Black", "White", "Soft Pink"] },
+        { model: "iPhone 16 Pro Max", colors: ["Black Titanium", "White Titanium", "Natural Titanium", "Desert Titanium"] },
+        { model: "iPhone 16 Pro", colors: ["Black Titanium", "White Titanium", "Natural Titanium", "Desert Titanium"] },
+        { model: "iPhone 16 Plus", colors: ["Black", "White", "Pink", "Teal", "Ultramarine"] },
+        { model: "iPhone 16", colors: ["Black", "White", "Pink", "Teal", "Ultramarine"] },
+        { model: "iPhone 16e", colors: ["Black", "White"] },
+        { model: "iPhone 15 Pro Max", colors: ["Black Titanium", "White Titanium", "Blue Titanium", "Natural Titanium"] },
+        { model: "iPhone 15 Pro", colors: ["Black Titanium", "White Titanium", "Blue Titanium", "Natural Titanium"] },
+        { model: "iPhone 15 Plus", colors: ["Black", "Blue", "Green", "Yellow", "Pink"] },
+        { model: "iPhone 15", colors: ["Black", "Blue", "Green", "Yellow", "Pink"] },
+        { model: "iPhone 14 Pro Max", colors: ["Space Black", "Silver", "Gold", "Deep Purple"] },
+        { model: "iPhone 14 Pro", colors: ["Space Black", "Silver", "Gold", "Deep Purple"] },
+        { model: "iPhone 14 Plus", colors: ["Midnight", "Starlight", "Blue", "Purple", "Yellow", "(PRODUCT)RED"] },
+        { model: "iPhone 14", colors: ["Midnight", "Starlight", "Blue", "Purple", "Yellow", "(PRODUCT)RED"] },
+        { model: "iPhone 13 Pro Max", colors: ["Graphite", "Gold", "Silver", "Sierra Blue", "Alpine Green"] },
+        { model: "iPhone 13 Pro", colors: ["Graphite", "Gold", "Silver", "Sierra Blue", "Alpine Green"] },
+        { model: "iPhone 13", colors: ["Midnight", "Starlight", "Blue", "Pink", "Green", "(PRODUCT)RED"] },
+        { model: "iPhone 13 mini", colors: ["Midnight", "Starlight", "Blue", "Pink", "Green", "(PRODUCT)RED"] },
+        { model: "iPhone 12 Pro Max", colors: ["Graphite", "Silver", "Gold", "Pacific Blue"] },
+        { model: "iPhone 12 Pro", colors: ["Graphite", "Silver", "Gold", "Pacific Blue"] },
+        { model: "iPhone 12", colors: ["Black", "White", "Blue", "Green", "Purple", "(PRODUCT)RED"] },
+        { model: "iPhone 12 mini", colors: ["Black", "White", "Blue", "Green", "Purple", "(PRODUCT)RED"] },
+        { model: "iPhone 11 Pro Max", colors: ["Space Gray", "Silver", "Gold", "Midnight Green"] },
+        { model: "iPhone 11 Pro", colors: ["Space Gray", "Silver", "Gold", "Midnight Green"] },
+        { model: "iPhone 11", colors: ["Black", "White", "Green", "Yellow", "Purple", "(PRODUCT)RED"] },
+        { model: "iPhone SE (3rd gen, 2022)", colors: ["Midnight", "Starlight", "(PRODUCT)RED"] },
+        { model: "iPhone SE (2nd gen, 2020)", colors: ["Black", "White", "(PRODUCT)RED"] },
+        { model: "iPhone XS Max", colors: ["Space Gray", "Silver", "Gold"] },
+        { model: "iPhone XS", colors: ["Space Gray", "Silver", "Gold"] },
+        { model: "iPhone XR", colors: ["Black", "White", "Blue", "Yellow", "Coral", "(PRODUCT)RED"] },
+        { model: "iPhone X", colors: ["Space Gray", "Silver"] },
+        { model: "iPhone 8 Plus", colors: ["Space Gray", "Silver", "Gold"] },
+        { model: "iPhone 8", colors: ["Space Gray", "Silver", "Gold"] }
+      ];
+
+      // Approximate finish swatches
+      var SWATCH = {
+        "Black": "#26262a", "Space Black": "#2e2b29", "White": "#f4f4f2", "Cloud White": "#f2f2ef",
+        "Silver": "#e2e3e6", "Space Gray": "#535150", "Graphite": "#43413f",
+        "Gold": "#eed9b8", "Light Gold": "#eadfc6",
+        "Midnight": "#262d36", "Starlight": "#e7ddcc",
+        "(PRODUCT)RED": "#a50011", "Blue": "#33506e", "Deep Blue": "#2f3e5c",
+        "Mist Blue": "#a9bfd1", "Sky Blue": "#a7c1d9", "Sierra Blue": "#a7b8cc",
+        "Pacific Blue": "#2d4457", "Ultramarine": "#9db2ce",
+        "Green": "#39482f", "Alpine Green": "#505f4e", "Midnight Green": "#46524a",
+        "Sage": "#b3bcab", "Teal": "#6f9791",
+        "Yellow": "#f2df8e", "Pink": "#eec3cd", "Purple": "#b9a8cc",
+        "Lavender": "#cfc3e0", "Deep Purple": "#594f63", "Coral": "#ff7a64",
+        "Cosmic Orange": "#e07b39",
+        "Glacier": "#c3d4e2", "Burgundy": "#5e2129",
+        "Star White": "#f5f3ee", "Night Sky": "#232a3d", "Soft Pink": "#f2d3d8",
+        "Black Titanium": "#3c3a38", "White Titanium": "#e9e7e2",
+        "Natural Titanium": "#b3a696", "Desert Titanium": "#b8a284", "Blue Titanium": "#3a4452"
+      };
+
+      var QUALITIES = [
+        { id: "original", label: "Original Quality", short: "Original", badgeClass: "orig", desc: "Original Quality" },
+        { id: "aftermarket", label: "Aftermarket Quality", short: "Aftermarket", badgeClass: "after", desc: "Aftermarket Quality" }
+      ];
+
+      // ---- Prices: snapshot of the admin portal price book (prices table) ----
+      // Cents per piece, keyed "Model|Color". Only combos the owner has priced
+      // in the admin portal appear here; every other combo is unpriced and the
+      // form shows "Price confirmed on order" for it instead of a dollar price.
+      // Priced so far: iPhone 18 Pro Max — $18.00 Original / $15.00 Aftermarket
+      // (all 4 colors); iPhone 17 Pro Max — $16.00 Original / $15.00 Aftermarket
+      // (all 3 colors).
+      var PRICES = {
+        "iPhone 18 Pro Max|Black": { original: 1800, aftermarket: 1500 },
+        "iPhone 18 Pro Max|Silver": { original: 1800, aftermarket: 1500 },
+        "iPhone 18 Pro Max|Glacier": { original: 1800, aftermarket: 1500 },
+        "iPhone 18 Pro Max|Burgundy": { original: 1800, aftermarket: 1500 },
+        "iPhone 17 Pro Max|Cosmic Orange": { original: 1600, aftermarket: 1500 },
+        "iPhone 17 Pro Max|Deep Blue": { original: 1600, aftermarket: 1500 },
+        "iPhone 17 Pro Max|Silver": { original: 1600, aftermarket: 1500 }
+      };
+      function priceCentsFor(model, color, qualityId) {
+        var row = PRICES[model + "|" + color];
+        if (!row) return null;
+        var v = row[qualityId];
+        return (typeof v === "number") ? v : null;
+      }
+      function formatMoney(cents) {
+        return "$" + (cents / 100).toFixed(2);
+      }
+
+      var catalogEl = document.getElementById("catalog");
+      var inputs = []; // {input, model, color, quality, qualityLabel, row, block, colorTotal, badge, section, modelIdx}
+
+      function buildCatalog() {
+        CATALOG.forEach(function (entry, mi) {
+          var section = document.createElement("div");
+          section.className = "model";
+          section.setAttribute("data-model", entry.model.toLowerCase());
+
+          var head = document.createElement("button");
+          head.type = "button";
+          head.className = "model-head";
+          head.setAttribute("aria-expanded", "false");
+          head.innerHTML =
+            '<span class="name"></span>' +
+            '<span class="count"></span>' +
+            '<svg class="chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>';
+          head.querySelector(".name").textContent = entry.model;
+          var badge = head.querySelector(".count");
+
+          var body = document.createElement("div");
+          body.className = "model-body";
+
+          entry.colors.forEach(function (color) {
+            var block = document.createElement("div");
+            block.className = "color-block";
+            block.setAttribute("data-color", color.toLowerCase());
+
+            var colorHead = document.createElement("div");
+            colorHead.className = "color-head";
+
+            var sw = document.createElement("span");
+            sw.className = "swatch";
+            sw.style.background = SWATCH[color] || "#ccc";
+            sw.setAttribute("aria-hidden", "true");
+
+            var nm = document.createElement("span");
+            nm.className = "color-name";
+            nm.textContent = color;
+
+            var colorTotal = document.createElement("span");
+            colorTotal.className = "color-total";
+
+            colorHead.appendChild(sw);
+            colorHead.appendChild(nm);
+            colorHead.appendChild(colorTotal);
+            block.appendChild(colorHead);
+
+            var qWrap = document.createElement("div");
+            qWrap.className = "quality-rows";
+
+            QUALITIES.forEach(function (quality) {
+              var qRow = document.createElement("div");
+              qRow.className = "quality-row";
+              qRow.setAttribute("data-quality", quality.id);
+
+              var qInfo = document.createElement("div");
+              qInfo.className = "quality-info";
+              var qName = document.createElement("div");
+              qName.className = "quality-name";
+              var qBadge = document.createElement("span");
+              qBadge.className = "q-badge " + quality.badgeClass;
+              qBadge.textContent = quality.label;
+              qName.appendChild(qBadge);
+              qInfo.appendChild(qName);
+
+              var unitCents = priceCentsFor(entry.model, color, quality.id);
+              var priceEl = document.createElement("div");
+              if (unitCents !== null) {
+                priceEl.className = "quality-price";
+                priceEl.innerHTML = formatMoney(unitCents) + ' <span class="each">each</span>';
+              } else {
+                priceEl.className = "quality-price unpriced";
+                priceEl.textContent = "Price confirmed on order";
+              }
+              priceEl.setAttribute("data-base-price", unitCents === null ? "" : String(unitCents));
+              qInfo.appendChild(priceEl);
+
+              var stepper = document.createElement("div");
+              stepper.className = "stepper";
+
+              var minus = document.createElement("button");
+              minus.type = "button";
+              minus.textContent = "−";
+              minus.setAttribute("aria-label", "Decrease quantity for " + entry.model + " " + color + " " + quality.label);
+
+              var input = document.createElement("input");
+              input.type = "number";
+              input.min = "0";
+              input.max = "999";
+              input.step = "1";
+              input.value = "0";
+              input.inputMode = "numeric";
+              input.setAttribute("aria-label", "Quantity for " + entry.model + " in " + color + ", " + quality.label);
+
+              var plus = document.createElement("button");
+              plus.type = "button";
+              plus.textContent = "+";
+              plus.setAttribute("aria-label", "Increase quantity for " + entry.model + " " + color + " " + quality.label);
+
+              stepper.appendChild(minus);
+              stepper.appendChild(input);
+              stepper.appendChild(plus);
+
+              qRow.appendChild(qInfo);
+              qRow.appendChild(stepper);
+              qWrap.appendChild(qRow);
+
+              var rec = { input: input, model: entry.model, color: color, quality: quality.id, qualityLabel: quality.label, priceCents: unitCents, priceEl: priceEl, row: qRow, block: block, colorTotal: colorTotal, badge: badge, section: section, modelIdx: mi };
+              inputs.push(rec);
+
+              (function (r, inp, mn, pl) {
+                mn.addEventListener("click", function () { setQty(r, clampQty(inp.value) - 1); });
+                pl.addEventListener("click", function () { setQty(r, clampQty(inp.value) + 1); });
+                inp.addEventListener("input", function () { refreshRow(r); refreshTotals(); });
+                inp.addEventListener("change", function () { setQty(r, clampQty(inp.value)); });
+                inp.addEventListener("focus", function () { if (inp.value === "0") inp.select(); });
+              })(rec, input, minus, plus);
+            });
+
+            block.appendChild(qWrap);
+            body.appendChild(block);
+          });
+
+          head.addEventListener("click", function () {
+            var open = section.classList.toggle("open");
+            head.setAttribute("aria-expanded", open ? "true" : "false");
+          });
+
+          section.appendChild(head);
+          section.appendChild(body);
+          catalogEl.appendChild(section);
+
+          // Open the newest models by default so the form doesn't look empty
+          if (mi < 2) {
+            section.classList.add("open");
+            head.setAttribute("aria-expanded", "true");
+          }
+        });
+      }
+
+      function clampQty(v) {
+        var n = parseInt(v, 10);
+        if (isNaN(n) || n < 0) return 0;
+        if (n > 999) return 999;
+        return n;
+      }
+      function setQty(rec, n) {
+        rec.input.value = String(clampQty(n));
+        refreshRow(rec);
+        refreshTotals();
+      }
+      function refreshRow(rec) {
+        var q = clampQty(rec.input.value);
+        rec.row.classList.toggle("has-qty", q > 0);
+        if (rec.priceEl) {
+          if (rec.priceCents === null || rec.priceCents === undefined) {
+            rec.priceEl.className = "quality-price unpriced";
+            rec.priceEl.textContent = q > 0 ? "Price confirmed on order" : "Price confirmed on order";
+          } else if (q > 0) {
+            rec.priceEl.className = "quality-price";
+            rec.priceEl.innerHTML = formatMoney(rec.priceCents) + ' <span class="each">each</span> · <span class="line-total">' + formatMoney(rec.priceCents * q) + " for " + q + "</span>";
+          } else {
+            rec.priceEl.className = "quality-price";
+            rec.priceEl.innerHTML = formatMoney(rec.priceCents) + ' <span class="each">each</span>';
+          }
+        }
+        // color block total (both qualities for this color)
+        var colorSum = 0;
+        inputs.forEach(function (r) {
+          if (r.modelIdx === rec.modelIdx && r.color === rec.color) colorSum += clampQty(r.input.value);
+        });
+        if (rec.block) rec.block.classList.toggle("has-qty", colorSum > 0);
+        if (rec.colorTotal) {
+          rec.colorTotal.textContent = colorSum + (colorSum === 1 ? " pc" : " pcs");
+          rec.colorTotal.classList.toggle("on", colorSum > 0);
+        }
+        // update the model badge (all colors + both qualities)
+        var sum = 0;
+        inputs.forEach(function (r) { if (r.modelIdx === rec.modelIdx) sum += clampQty(r.input.value); });
+        rec.badge.textContent = sum + (sum === 1 ? " pc" : " pcs");
+        rec.badge.classList.toggle("on", sum > 0);
+      }
+      function collectOrder() {
+        var lines = [], pieces = 0, origPieces = 0, afterPieces = 0;
+        var totalCents = 0, origCents = 0, afterCents = 0, unpricedPieces = 0;
+        inputs.forEach(function (r) {
+          var q = clampQty(r.input.value);
+          if (q > 0) {
+            var lineCents = (r.priceCents === null || r.priceCents === undefined) ? null : r.priceCents * q;
+            lines.push({ model: r.model, color: r.color, quality: r.quality, qualityLabel: r.qualityLabel, qty: q, priceCents: r.priceCents, lineCents: lineCents });
+            pieces += q;
+            if (r.quality === "original") origPieces += q;
+            else if (r.quality === "aftermarket") afterPieces += q;
+            if (lineCents === null) unpricedPieces += q;
+            else {
+              totalCents += lineCents;
+              if (r.quality === "original") origCents += lineCents;
+              else if (r.quality === "aftermarket") afterCents += lineCents;
+            }
+          }
+        });
+        return { lines: lines, pieces: pieces, origPieces: origPieces, afterPieces: afterPieces, totalCents: totalCents, origCents: origCents, afterCents: afterCents, unpricedPieces: unpricedPieces };
+      }
+      function refreshTotals() {
+        var o = collectOrder();
+        var pieceWord = o.pieces === 1 ? "piece" : "pieces";
+        document.getElementById("totalPieces").textContent = o.pieces + " " + pieceWord;
+        document.getElementById("totalLines").textContent =
+          o.lines.length === 0 ? "Nothing selected yet" :
+          o.lines.length + (o.lines.length === 1 ? " item line" : " item lines") + " on this order";
+        var breakdownEl = document.getElementById("totalBreakdown");
+        if (breakdownEl) {
+          breakdownEl.textContent = o.pieces === 0 ? "" :
+            o.origPieces + " Original · " + o.afterPieces + " Aftermarket";
+        }
+        // Running total PRICE — updates live on every + / − / typed quantity
+        var rtEl = document.getElementById("runningTotal");
+        if (rtEl) rtEl.textContent = formatMoney(o.totalCents);
+        var rtBreak = document.getElementById("runningTotalBreakdown");
+        if (rtBreak) rtBreak.textContent = formatMoney(o.origCents) + " Original · " + formatMoney(o.afterCents) + " Aftermarket";
+        var rtNote = document.getElementById("runningTotalNote");
+        if (rtNote) {
+          if (o.unpricedPieces > 0) {
+            rtNote.textContent = "+ " + o.unpricedPieces + (o.unpricedPieces === 1 ? " unpriced item" : " unpriced items") + " — price to confirm";
+            rtNote.classList.add("on");
+          } else {
+            rtNote.textContent = "";
+            rtNote.classList.remove("on");
+          }
+        }
+        var rtBox = document.getElementById("runningTotalBox");
+        if (rtBox) rtBox.classList.toggle("has-items", o.pieces > 0);
+      }
+
+      buildCatalog();
+      refreshTotals();
+
+      // ---- Expand / collapse all ----
+      var expandBtn = document.getElementById("expandBtn");
+      expandBtn.addEventListener("click", function () {
+        var sections = catalogEl.querySelectorAll(".model");
+        var anyClosed = false;
+        sections.forEach(function (s) { if (!s.classList.contains("open")) anyClosed = true; });
+        sections.forEach(function (s) {
+          if (s.style.display === "none") return;
+          s.classList.toggle("open", anyClosed);
+          s.querySelector(".model-head").setAttribute("aria-expanded", anyClosed ? "true" : "false");
+        });
+        expandBtn.textContent = anyClosed ? "Collapse all" : "Expand all";
+      });
+
+      // ---- Clear quantities ----
+      document.getElementById("clearBtn").addEventListener("click", function () {
+        inputs.forEach(function (r) { r.input.value = "0"; refreshRow(r); });
+        refreshTotals();
+      });
+
+      // ---- Search filter ----
+      var searchEl = document.getElementById("search");
+      var noResultsEl = document.getElementById("noResults");
+      searchEl.addEventListener("input", function () {
+        var q = searchEl.value.trim().toLowerCase();
+        var qualityMatch = q !== "" && ("original quality".indexOf(q) !== -1 || "aftermarket quality".indexOf(q) !== -1 || q === "original" || q === "aftermarket");
+        var visibleSections = 0;
+        catalogEl.querySelectorAll(".model").forEach(function (section) {
+          var modelMatch = section.getAttribute("data-model").indexOf(q) !== -1;
+          var anyRow = false;
+          section.querySelectorAll(".color-block").forEach(function (block) {
+            var show = q === "" || modelMatch || qualityMatch || block.getAttribute("data-color").indexOf(q) !== -1;
+            block.style.display = show ? "" : "none";
+            if (show) anyRow = true;
+          });
+          var showSection = q === "" || modelMatch || qualityMatch || anyRow;
+          section.style.display = showSection ? "" : "none";
+          if (showSection) {
+            visibleSections++;
+            if (q !== "") {
+              section.classList.add("open");
+              section.querySelector(".model-head").setAttribute("aria-expanded", "true");
+            }
+          }
+        });
+        noResultsEl.style.display = visibleSections === 0 ? "block" : "none";
+      });
+
+      // ---- Review / summary ----
+      var formView = document.getElementById("formView");
+      var summaryView = document.getElementById("summaryView");
+      var orderBar = document.getElementById("orderBar");
+      var errorMsg = document.getElementById("errorMsg");
+      var summaryText = "";
+
+      function showError(msg, focusEl) {
+        errorMsg.textContent = msg;
+        errorMsg.classList.add("on");
+        errorMsg.scrollIntoView({ behavior: "smooth", block: "center" });
+        if (focusEl) focusEl.focus({ preventScroll: true });
+      }
+
+      document.getElementById("reviewBtn").addEventListener("click", function () {
+        errorMsg.classList.remove("on");
+        var biz = document.getElementById("bizName");
+        biz.classList.remove("invalid");
+        var order = collectOrder();
+
+        if (!biz.value.trim()) {
+          biz.classList.add("invalid");
+          showError("Please add your business name at the top of the form.", biz);
+          window.scrollTo({ top: 0, behavior: "smooth" });
+          return;
+        }
+        if (order.lines.length === 0) {
+          showError("Nothing is on the order yet — set a quantity above zero for at least one model, color and quality (Original or Aftermarket).");
+          return;
+        }
+
+        var contact = document.getElementById("contactName").value.trim();
+        var phone = document.getElementById("phone").value.trim();
+        var email = document.getElementById("email").value.trim();
+        var notes = document.getElementById("notes").value.trim();
+
+        var out = [];
+        out.push("IPHONE BACK GLASS ORDER");
+        out.push("Business: " + biz.value.trim());
+        if (contact) out.push("Contact: " + contact);
+        if (phone) out.push("Phone: " + phone);
+        if (email) out.push("Email: " + email);
+        out.push("");
+        var lastModel = null;
+        order.lines.forEach(function (l) {
+          if (l.model !== lastModel) { out.push(l.model); lastModel = l.model; }
+          if (l.lineCents === null) out.push("  - " + l.color + " — " + l.qualityLabel + " x " + l.qty + " — price confirmed on order");
+          else out.push("  - " + l.color + " — " + l.qualityLabel + " x " + l.qty + " — " + formatMoney(l.priceCents) + " each = " + formatMoney(l.lineCents));
+        });
+        // Quality breakdown (pieces + price)
+        var origPieces = order.origPieces, afterPieces = order.afterPieces;
+        out.push("");
+        if (origPieces > 0) out.push("Original Quality: " + origPieces + (origPieces === 1 ? " piece" : " pieces") + " — " + formatMoney(order.origCents));
+        if (afterPieces > 0) out.push("Aftermarket Quality: " + afterPieces + (afterPieces === 1 ? " piece" : " pieces") + " — " + formatMoney(order.afterCents));
+        out.push("");
+        out.push("TOTAL: " + order.pieces + (order.pieces === 1 ? " piece" : " pieces") + " (" + order.lines.length + " item lines)");
+        out.push("ORDER TOTAL: " + formatMoney(order.totalCents) + (order.unpricedPieces > 0 ? " + " + order.unpricedPieces + (order.unpricedPieces === 1 ? " unpriced item" : " unpriced items") + " (price confirmed on order)" : ""));
+        if (notes) { out.push(""); out.push("Notes: " + notes); }
+        summaryText = out.join("\n");
+
+        document.getElementById("summaryTitle").textContent = "Order from " + biz.value.trim();
+        var ledeParts = [];
+        if (origPieces > 0) ledeParts.push(origPieces + " Original Quality");
+        if (afterPieces > 0) ledeParts.push(afterPieces + " Aftermarket Quality");
+        document.getElementById("summaryLede").textContent =
+          order.pieces + (order.pieces === 1 ? " piece" : " pieces") + " across " + order.lines.length +
+          (order.lines.length === 1 ? " item line" : " item lines") +
+          (ledeParts.length ? " — " + ledeParts.join(" · ") : "") +
+          " · Order total: " + formatMoney(order.totalCents) +
+          (order.unpricedPieces > 0 ? " plus " + order.unpricedPieces + " unpriced (price confirmed on order)." : ".");
+        document.getElementById("summaryText").textContent = summaryText;
+        document.getElementById("emailBtn").href =
+          "mailto:wholesalebackglass@gmail.com?subject=" + encodeURIComponent("Back Glass Order — " + biz.value.trim()) +
+          "&body=" + encodeURIComponent(summaryText);
+        document.getElementById("copiedNote").classList.remove("on");
+
+        formView.style.display = "none";
+        orderBar.style.display = "none";
+        summaryView.classList.add("on");
+        window.scrollTo({ top: 0 });
+      });
+
+      document.getElementById("editBtn").addEventListener("click", function () {
+        summaryView.classList.remove("on");
+        formView.style.display = "";
+        orderBar.style.display = "";
+        window.scrollTo({ top: 0 });
+      });
+
+      document.getElementById("newBtn").addEventListener("click", function () {
+        inputs.forEach(function (r) { r.input.value = "0"; refreshRow(r); });
+        ["bizName", "contactName", "phone", "email", "notes"].forEach(function (id) {
+          document.getElementById(id).value = "";
+        });
+        refreshTotals();
+        summaryView.classList.remove("on");
+        formView.style.display = "";
+        orderBar.style.display = "";
+        window.scrollTo({ top: 0 });
+      });
+
+      document.getElementById("copyBtn").addEventListener("click", function () {
+        var note = document.getElementById("copiedNote");
+        function done() { note.classList.add("on"); }
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(summaryText).then(done, function () { fallbackCopy(); done(); });
+        } else { fallbackCopy(); done(); }
+        function fallbackCopy() {
+          var ta = document.createElement("textarea");
+          ta.value = summaryText;
+          ta.style.position = "fixed";
+          ta.style.opacity = "0";
+          document.body.appendChild(ta);
+          ta.select();
+          try { document.execCommand("copy"); } catch (e) {}
+          document.body.removeChild(ta);
+        }
+      });
+    </script>
+  </body>
+</html>
